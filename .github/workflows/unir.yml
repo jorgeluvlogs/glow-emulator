@@ -12,7 +12,7 @@ jobs:
       - run: |
           gh release download v0.2.0 -p 'parte-*.bin'
           cat parte-*.bin > Instalar-Glow-Emulator.exe
-          echo "f1761adc0229c9c3e5be2c3ae355dc08dff507002d657292f75297c68ba6753d  Instalar-Glow-Emulator.exe" | sha256sum -c
+          echo "f8c17237c1160da4e74f07b6d175877b2b21ebbac7f3fb6b23ab83200d52d0e8  Instalar-Glow-Emulator.exe" | sha256sum -c
           gh release upload v0.2.0 Instalar-Glow-Emulator.exe --clobber
           for f in parte-*.bin; do gh release delete-asset v0.2.0 "$f" -y; done
           gh release view v0.2.0 --json assets
