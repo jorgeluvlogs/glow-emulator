@@ -1,0 +1,29 @@
+name: Unir una version
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Etiqueta, por ejemplo v0.3.0
+        required: true
+      sha256:
+        description: Huella SHA-256 del instalador completo
+        required: true
+permissions:
+  contents: write
+jobs:
+  unir:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      V: ${{ inputs.version }}
+      SHA: ${{ inputs.sha256 }}
+    steps:
+      - run: |
+          gh release download "$V" -p 'parte-*.bin'
+          ls -l parte-*.bin
+          cat parte-*.bin > Instalar-Glow-Emulator.exe
+          echo "$SHA  Instalar-Glow-Emulator.exe" | sha256sum -c
+          gh release upload "$V" Instalar-Glow-Emulator.exe --clobber
+          for f in parte-*.bin; do gh release delete-asset "$V" "$f" -y; done
+          gh release view "$V" --json assets --jq '.assets[] | "\(.name) \(.size)"'
